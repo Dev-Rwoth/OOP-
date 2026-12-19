@@ -1,6 +1,7 @@
-# Object-Oriented Programming — Qn.1
+# Object-Oriented Programming — Examination Answers
 
 **YouthSkilz Uganda** — National Youth Digital Skilling & Micro-Grant Initiative
+("Assignment for the Youth" project)
 
 Cavendish University Uganda — Examinations, 2026
 
@@ -10,56 +11,53 @@ Cavendish University Uganda — Examinations, 2026
 
 ## Scenario
 
-Under the *Assignment for the Youth* National Youth Digital Skilling &
-Micro-Grant Initiative, regional innovation hubs register unemployed youths
-(storing `nationalId`, `fullName`, `age`, `district`, `skillTrack` and
-`grantBalance`), assign them to mentor-led startup cohorts, track attendance,
-and disburse seed-capital micro-grants via mobile money.
+Regional innovation hubs register unemployed youths (storing `nationalId`,
+`fullName`, `age`, `district`, `skillTrack` and `grantBalance`), assign them to
+mentor-led startup cohorts, track attendance, and disburse seed-capital
+micro-grants via mobile money. The project supports three specialised
+beneficiary categories: **AgriTechYouth**, **SoftwareDevYouth** and
+**VocationalArtisanYouth**.
 
 ---
 
 ## Repository structure
 
-| Part | Folder | Marks | Contents |
+```
+.
+├── Qn1/                              Registry, cohorts and static state
+│   ├── Part_A_Class_vs_Object/
+│   ├── Part_B_UML_Class_Diagram/
+│   ├── Part_C_Static_vs_Instance/
+│   └── Part_D_OOAD_Evaluation/
+├── Qn2/                              Inheritance and composition
+│   ├── Part_A_Inheritance_Keywords/
+│   ├── Part_B_Hierarchy_Constructors/
+│   ├── Part_C_Output_Trace/
+│   └── Part_D_Composition_vs_Inheritance/
+├── README.md
+└── RunAll.sh
+```
+
+Every part folder contains a `Part_X_Answer.md` write-up. All parts except the
+two discussion questions also contain runnable, verified Java.
+
+### Question 1 — 20 marks
+
+| Part | Folder | Marks | Topic |
 |---|---|---|---|
-| (a) | [`Part_A_Class_vs_Object`](Part_A_Class_vs_Object) | 4 | Class vs Object; Instance vs Class (static) Variables |
-| (b) | [`Part_B_UML_Class_Diagram`](Part_B_UML_Class_Diagram) | 5 | UML Class Diagram and its Java realisation |
-| (c) | [`Part_C_Static_vs_Instance`](Part_C_Static_vs_Instance) | 5 | Static/instance defects: memory, compile and runtime failures |
-| (d) | [`Part_D_OOAD_Evaluation`](Part_D_OOAD_Evaluation) | 6 | OOAD evaluation across 30 districts (discussion only) |
+| (a) | `Qn1/Part_A_Class_vs_Object` | 4 | Class vs Object; Instance vs Class (static) Variables |
+| (b) | `Qn1/Part_B_UML_Class_Diagram` | 5 | UML Class Diagram: `YouthParticipant`, `SkillingCohort` |
+| (c) | `Qn1/Part_C_Static_vs_Instance` | 5 | Static/instance defects: memory, compile and runtime failures |
+| (d) | `Qn1/Part_D_OOAD_Evaluation` | 6 | OOAD across 30 districts *(discussion only)* |
 
-Each folder contains a `Part_X_Answer.md` write-up. Parts (a)–(c) also contain
-runnable Java.
+### Question 2 — 20 marks
 
-### Part A — `Part_A_Class_vs_Object`
-| File | Role |
-|---|---|
-| `YouthParticipant.java` | The blueprint class, with instance and static sections labelled |
-| `PartA_Demo.java` | Seven numbered demonstrations |
-| `Part_A_Answer.md` | Written answer |
-
-### Part B — `Part_B_UML_Class_Diagram`
-| File | Role |
-|---|---|
-| `Participant.java` | Abstract superclass |
-| `GrantEligible.java` | Interface — the grant contract |
-| `YouthParticipant.java` | Core domain class #1 |
-| `SkillingCohort.java` | Core domain class #2, aggregates 1..30 youths |
-| `MentorParticipant.java` | Second subclass, proving polymorphic dispatch |
-| `PartB_Demo.java` | Driver |
-| `Part_B_Answer.md` | UML diagram and design justification |
-
-### Part C — `Part_C_Static_vs_Instance`
-| File | Role |
-|---|---|
-| `FaultyYouthParticipant.java.BROKEN` | The junior developer's code — **does not compile by design** |
-| `BrokenFixAttempt.java.BROKEN` | The "obvious fix" that fails for the mirror reason |
-| `MemoryCorruptionProof.java` | Runs the broken and correct designs side by side |
-| `CorrectedYouthParticipant.java` | The repaired class |
-| `PartC_Demo.java` | Driver |
-| `Part_C_Answer.md` | Written analysis |
-
-`.BROKEN` files are intentionally non-compiling and are excluded from the
-build. Rename one to `.java` to reproduce its compiler error.
+| Part | Folder | Marks | Topic |
+|---|---|---|---|
+| (a) | `Qn2/Part_A_Inheritance_Keywords` | 5 | Inheritance, code reuse, and `extends` / `super` / `this` |
+| (b) | `Qn2/Part_B_Hierarchy_Constructors` | 5 | Hierarchy diagram, `super(...)` chaining, `this` disambiguation |
+| (c) | `Qn2/Part_C_Output_Trace` | 5 | Output trace: field hiding vs method overriding |
+| (d) | `Qn2/Part_D_Composition_vs_Inheritance` | 5 | Composition (has-a) over deep inheritance (is-a) |
 
 ---
 
@@ -67,7 +65,7 @@ build. Rename one to `.java` to reproduce its compiler error.
 
 Requires a JDK (developed and verified on JDK 26).
 
-Run everything at once, from the repository root:
+Run every code answer at once, from the repository root:
 
 ```sh
 sh RunAll.sh
@@ -76,57 +74,98 @@ sh RunAll.sh
 Or run an individual part:
 
 ```sh
-cd Part_A_Class_vs_Object   && javac *.java && java PartA_Demo
-cd Part_B_UML_Class_Diagram && javac *.java && java PartB_Demo
-cd Part_C_Static_vs_Instance && javac *.java && java PartC_Demo
-cd Part_C_Static_vs_Instance && java MemoryCorruptionProof
+cd Qn1/Part_A_Class_vs_Object           && javac *.java && java PartA_Demo
+cd Qn1/Part_B_UML_Class_Diagram         && javac *.java && java PartB_Demo
+cd Qn1/Part_C_Static_vs_Instance        && javac *.java && java PartC_Demo
+cd Qn1/Part_C_Static_vs_Instance        && java MemoryCorruptionProof
+cd Qn2/Part_A_Inheritance_Keywords      && javac *.java && java PartA_Demo
+cd Qn2/Part_B_Hierarchy_Constructors    && javac *.java && java PartB_Demo
+cd Qn2/Part_C_Output_Trace              && javac *.java && java Qn2C_Trace
+cd Qn2/Part_D_Composition_vs_Inheritance && javac *.java && java PartD_Demo
 ```
+
+### Intentionally broken files
+
+`Qn1/Part_C_Static_vs_Instance` contains two `.BROKEN` files that **do not
+compile by design** — they reproduce the junior developer's errors. They are
+excluded from the build. Rename one to `.java` to see its compiler error.
 
 ---
 
-## The four OOP pillars in this codebase
+## Key results
+
+**Qn.1 (c)** — the two compiler errors, reproduced verbatim:
+
+```
+error: non-static method printProgramSummary() cannot be referenced
+       from a static context
+error: non-static variable totalRegisteredYouths cannot be referenced
+       from a static context
+```
+
+The broken design reports `1, 1, 1` for three registered youths; the corrected
+design reports `3, 3, 3`.
+
+**Qn.2 (c)** — the snippet's exact output:
+
+```
+1:Base
+2:Youth->Agripreneur
+```
+
+Demonstrating that construction runs parent-first and that duplicate field
+names produce **hiding** (resolved at compile time by the reference's static
+type), not overriding.
+
+---
+
+## The four OOP pillars across this codebase
 
 ### Abstraction — hiding *how*, exposing *what*
-- `Participant` is an **abstract class**: a generic participant cannot be
-  instantiated, only a youth or a mentor.
-- `GrantEligible` is an **interface**: a pure contract with no implementation.
-- `calculateAttendanceRate()` hides a `boolean[60]` array and the percentage
-  arithmetic behind one verb.
-- `enrolParticipant()` hides the capacity, duplicate and skill-track checks.
+- `Participant` and `YouthBeneficiary` as **abstract classes**: a generic
+  participant cannot be instantiated, only a concrete category.
+- `GrantEligible` as an **interface**: a pure contract with no implementation.
+- `calculateAttendanceRate()` hides a `boolean[60]` and the arithmetic.
+- `enrolParticipant()` hides the capacity, duplicate and track checks.
 
 ### Encapsulation — the class defends its own data
-- Every attribute is `private`.
+- Every attribute is `private` or `protected`.
 - `grantBalance` changes only through `receiveGrant()` / `withdrawGrant()`,
   enforcing *no negative grants* and *never exceed UGX 2,000,000*.
 - `listMembers()` returns a **defensive copy**, so no caller can inject a 31st
   youth into a cohort.
-- Static counters are `private` with read-only getters, so no external code can
-  fabricate a national total.
+- `MicroGrant` enforces approval and the no-overdraw rule regardless of caller.
 
 ### Inheritance — reuse through "is-a"
-- `YouthParticipant extends Participant`
-- `MentorParticipant extends Participant`
-- Shared state is declared **once** in the superclass; `super(...)` chains to
-  the parent constructor and `super.toString()` reuses its formatting.
+- `YouthParticipant` / `MentorParticipant` extend `Participant`.
+- `AgriTechYouth`, `SoftwareDevYouth` and `VocationalArtisanYouth` extend
+  `YouthBeneficiary`.
+- `super(...)` chains to the parent constructor; `super.calculateStipend()`
+  reuses the base rule rather than duplicating it.
+- Hierarchies are deliberately kept **shallow** — two levels, never deep chains.
 
 ### Polymorphism — one call, many behaviours
 - **Run-time (overriding):** `calculateStipend()` returns an attendance-banded
-  amount for a youth but an experience-based fee for a mentor. A single loop
-  over `ArrayList<Participant>` dispatches correctly with no `if` or `switch`.
+  amount for a youth but an experience-based fee for a mentor. One loop over
+  `ArrayList<YouthBeneficiary>` dispatches correctly with no `if` or `switch`.
 - **Compile-time (overloading):** `receiveGrant(double)` versus
   `receiveGrant(double, int)`; `markAttendance(int, boolean)` versus
   `markAttendance(int, int, boolean)`.
 - **Interface polymorphism:** `disburseGrants()` iterates over `GrantEligible`,
-  never over `YouthParticipant`, so a new grant-eligible type requires **no
-  change** to `SkillingCohort` (Open/Closed Principle).
+  so a new grant-eligible type requires **no change** to `SkillingCohort`
+  (Open/Closed Principle).
 
 ---
 
-## Key relationship
+## Key relationships
 
 ```
-SkillingCohort  1  ◇────────────  1..30  YouthParticipant
-```
+SkillingCohort  1  ◇────────────  1..30  YouthParticipant     (aggregation)
 
-**Aggregation**, not composition: a youth still exists in the national registry
-after a cohort is dissolved.
+                      YouthBeneficiary                         (generalisation)
+                             △
+         ┌───────────────────┼───────────────────┐
+   AgriTechYouth    SoftwareDevYouth    VocationalArtisanYouth
+
+YouthBeneficiary  ◆────  Mentor  +  MicroGrant                 (composition)
+```

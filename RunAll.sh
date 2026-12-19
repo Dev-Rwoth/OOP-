@@ -55,4 +55,125 @@ run_part "Qn2/Part_C_Output_Trace"                "Qn2C_Trace" "Qn.2 (c)  Output
 run_part "Qn2/Part_D_Composition_vs_Inheritance"  "PartD_Demo" "Qn.2 (d)  Composition over deep inheritance"
 
 echo ""
+echo "================================================================"
+echo "  QUESTION 3  (SECTION B: PRACTICAL)"
+echo "================================================================"
+run_part "Qn3/Part_A_JDK_JRE_JVM"           "PlatformInspector" "Qn.3 (a)  JDK / JRE / JVM and the five execution phases"
+run_part "Qn3/Part_B_Stack_vs_Heap"         "BillingSnippet"    "Qn.3 (b)  Billing snippet + Stack vs Heap diagram"
+run_part "Qn3/Part_C_Broken_Program"        "TellerApp"         "Qn.3 (c)  Corrected TellerApp"
+
+echo ""
+echo "################################################################"
+echo "#  Qn.3 (c)  REAL COMPILER ERRORS from the broken program"
+echo "################################################################"
+TMP3="$BASE/Qn3/Part_C_Broken_Program/.errcheck"
+mkdir -p "$TMP3"
+cp "$BASE/Qn3/Part_C_Broken_Program/tellerapp.java.BROKEN" "$TMP3/tellerapp.java"
+echo ""
+javac "$TMP3/tellerapp.java" 2>&1 || true
+rm -rf "$TMP3"
+
+echo ""
+echo "################################################################"
+echo "#  Qn.3 (d)  TellerReceiptGenerator (piped sample input)"
+echo "################################################################"
+cd "$BASE/Qn3/Part_D_TellerReceiptGenerator"
+javac TellerReceiptGenerator.java
+printf 'Nakato Sarah Nabirye\nTP-Link Archer Router\n12500.50\n4\n' | java TellerReceiptGenerator
+
+echo ""
+echo "================================================================"
+echo "  QUESTION 5  (SELECTION STATEMENTS)"
+echo "================================================================"
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (a)  Selection statements: six independent units"
+echo "################################################################"
+cd "$BASE/Qn5/Part_A_Selection_Statements"
+javac *.java
+for U in Demo_1_SimpleIf Demo_2_IfElse Demo_3_NestedIf \
+         Demo_4_IfElseIfLadder Demo_5_SwitchCase Demo_6_SwitchWithoutBreak
+do
+    echo ""
+    echo "----- $U -----"
+    java "$U"
+done
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (b)  Operator hand-trace  ->  13 | 4 | 6 | 6 | 14 | HOLD"
+echo "################################################################"
+cd "$BASE/Qn5/Part_B_Operator_Trace"
+javac *.java
+echo ""
+echo "----- OperatorTrace (question's block, verbatim) -----"
+java OperatorTrace
+echo ""
+echo "----- StepByStepTrace (operator by operator) -----"
+java StepByStepTrace
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (c)  Three bugs in checkPromo: fixed method"
+echo "################################################################"
+cd "$BASE/Qn5/Part_C_Kiosk_Validation_Bugs"
+javac CheckPromoFixed.java BugProof_ReferenceVsEquals.java
+echo ""
+echo "----- CheckPromoFixed -----"
+java CheckPromoFixed
+echo ""
+echo "----- BugProof_ReferenceVsEquals -----"
+java BugProof_ReferenceVsEquals
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (c)  REAL COMPILER ERROR from the broken snippet"
+echo "################################################################"
+TMP5="$BASE/Qn5/Part_C_Kiosk_Validation_Bugs/.errcheck"
+mkdir -p "$TMP5"
+cp "$BASE/Qn5/Part_C_Kiosk_Validation_Bugs/CheckPromoBroken.java.BROKEN" "$TMP5/CheckPromoBroken.java"
+echo ""
+javac "$TMP5/CheckPromoBroken.java" 2>&1 || true
+rm -rf "$TMP5"
+
+cd "$BASE/Qn5/Part_D_SmartKioskCheckout"
+javac *.java
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (d)(i)  Menu + switch-case  [choice = 3]"
+echo "################################################################"
+printf '3\n' | java Step_i_PackageMenu
+echo ""
+echo "--- same file, invalid choice (default branch) ---"
+printf '7\n' | java Step_i_PackageMenu
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (d)(ii)  Student verification + wallet balance capture"
+echo "################################################################"
+printf 'true\n48000.75\n' | java Step_ii_StudentVerification
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (d)(iii)  Nested if -> 12% discount"
+echo "################################################################"
+printf '25000\ntrue\n' | java Step_iii_NestedIfDiscount
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (d)(iv)  if...else -> debit or insufficient funds"
+echo "################################################################"
+printf '22000\n48000.75\n' | java Step_iv_WalletDeduction
+
+echo ""
+echo "################################################################"
+echo "#  Qn.5 (d)  SmartKioskCheckout  (full integrated program)"
+echo "################################################################"
+printf '3\ntrue\n48000.75\n' | java SmartKioskCheckout
+echo ""
+echo "--- insufficient funds scenario ---"
+printf '1\ntrue\n4000\n' | java SmartKioskCheckout
+
+echo ""
 echo "===================== ALL CODE ANSWERS EXECUTED ====================="

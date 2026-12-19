@@ -44,6 +44,11 @@ beneficiary categories: **AgriTechYouth**, **SoftwareDevYouth** and
 │   ├── Part_B_Operator_Trace/
 │   ├── Part_C_Kiosk_Validation_Bugs/
 │   └── Part_D_SmartKioskCheckout/
+│       ├── i_PackageMenu/            one roman numeral, one folder
+│       ├── ii_StudentVerification/
+│       ├── iii_NestedIfDiscount/
+│       ├── iv_WalletDeduction/
+│       └── Full_Integrated_Program/
 ├── README.md
 └── RunAll.sh
 ```
@@ -98,13 +103,17 @@ arithmetic.
 
 #### Qn.5 (d) — one file per roman numeral
 
-| Roman numeral | File | Requirement |
-|---|---|---|
-| (i) | `Step_i_PackageMenu.java` | Menu + `switch`-case selector with a `default` exit |
-| (ii) | `Step_ii_StudentVerification.java` | `boolean` verification status + `double` wallet balance |
-| (iii) | `Step_iii_NestedIfDiscount.java` | Nested `if`: 12% discount for a verified student on a package ≥ UGX 10,000 |
-| (iv) | `Step_iv_WalletDeduction.java` | `if...else`: deduct the payable amount or warn of insufficient funds |
-| — | `SmartKioskCheckout.java` | All four integrated, as the question requires |
+Each roman numeral has **its own folder** containing its own single source
+file, its own verified output transcript and its own README. No two units share
+a directory and none reference each other.
+
+| Roman numeral | Folder | File | Requirement |
+|---|---|---|---|
+| (i) | `i_PackageMenu/` | `Step_i_PackageMenu.java` | Menu + `switch`-case selector with a `default` exit |
+| (ii) | `ii_StudentVerification/` | `Step_ii_StudentVerification.java` | `boolean` verification status + `double` wallet balance |
+| (iii) | `iii_NestedIfDiscount/` | `Step_iii_NestedIfDiscount.java` | Nested `if`: 12% discount for a verified student on a package ≥ UGX 10,000 |
+| (iv) | `iv_WalletDeduction/` | `Step_iv_WalletDeduction.java` | `if...else`: deduct the payable amount or warn of insufficient funds |
+| — | `Full_Integrated_Program/` | `SmartKioskCheckout.java` | All four integrated, as the question requires |
 
 ---
 
@@ -154,12 +163,12 @@ cd Qn5/Part_C_Kiosk_Validation_Bugs && javac *.java
 java CheckPromoFixed
 java BugProof_ReferenceVsEquals
 
-cd Qn5/Part_D_SmartKioskCheckout    && javac *.java
-java Step_i_PackageMenu
-java Step_ii_StudentVerification
-java Step_iii_NestedIfDiscount
-java Step_iv_WalletDeduction
-java SmartKioskCheckout
+cd Qn5/Part_D_SmartKioskCheckout
+cd i_PackageMenu           && javac Step_i_PackageMenu.java          && java Step_i_PackageMenu
+cd ii_StudentVerification  && javac Step_ii_StudentVerification.java && java Step_ii_StudentVerification
+cd iii_NestedIfDiscount    && javac Step_iii_NestedIfDiscount.java   && java Step_iii_NestedIfDiscount
+cd iv_WalletDeduction      && javac Step_iv_WalletDeduction.java     && java Step_iv_WalletDeduction
+cd Full_Integrated_Program && javac SmartKioskCheckout.java          && java SmartKioskCheckout
 ```
 
 ### Intentionally broken files

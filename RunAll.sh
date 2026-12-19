@@ -136,40 +136,53 @@ echo ""
 javac "$TMP5/CheckPromoBroken.java" 2>&1 || true
 rm -rf "$TMP5"
 
-cd "$BASE/Qn5/Part_D_SmartKioskCheckout"
-javac *.java
-
 echo ""
 echo "################################################################"
-echo "#  Qn.5 (d)(i)  Menu + switch-case  [choice = 3]"
+echo "#  Qn.5 (d)(i)  Menu + switch-case  [own folder: i_PackageMenu]"
 echo "################################################################"
+cd "$BASE/Qn5/Part_D_SmartKioskCheckout/i_PackageMenu"
+javac Step_i_PackageMenu.java
 printf '3\n' | java Step_i_PackageMenu
 echo ""
-echo "--- same file, invalid choice (default branch) ---"
+echo "--- same unit, invalid choice (default branch) ---"
 printf '7\n' | java Step_i_PackageMenu
 
 echo ""
 echo "################################################################"
-echo "#  Qn.5 (d)(ii)  Student verification + wallet balance capture"
+echo "#  Qn.5 (d)(ii)  Verification + balance  [own folder]"
 echo "################################################################"
+cd "$BASE/Qn5/Part_D_SmartKioskCheckout/ii_StudentVerification"
+javac Step_ii_StudentVerification.java
 printf 'true\n48000.75\n' | java Step_ii_StudentVerification
 
 echo ""
 echo "################################################################"
-echo "#  Qn.5 (d)(iii)  Nested if -> 12% discount"
+echo "#  Qn.5 (d)(iii)  Nested if -> 12% discount  [own folder]"
 echo "################################################################"
+cd "$BASE/Qn5/Part_D_SmartKioskCheckout/iii_NestedIfDiscount"
+javac Step_iii_NestedIfDiscount.java
 printf '25000\ntrue\n' | java Step_iii_NestedIfDiscount
+echo ""
+echo "--- same unit, package below the UGX 10,000 threshold ---"
+printf '5000\ntrue\n' | java Step_iii_NestedIfDiscount
 
 echo ""
 echo "################################################################"
-echo "#  Qn.5 (d)(iv)  if...else -> debit or insufficient funds"
+echo "#  Qn.5 (d)(iv)  if...else -> debit or warning  [own folder]"
 echo "################################################################"
+cd "$BASE/Qn5/Part_D_SmartKioskCheckout/iv_WalletDeduction"
+javac Step_iv_WalletDeduction.java
 printf '22000\n48000.75\n' | java Step_iv_WalletDeduction
+echo ""
+echo "--- same unit, insufficient funds ---"
+printf '22000\n5000\n' | java Step_iv_WalletDeduction
 
 echo ""
 echo "################################################################"
 echo "#  Qn.5 (d)  SmartKioskCheckout  (full integrated program)"
 echo "################################################################"
+cd "$BASE/Qn5/Part_D_SmartKioskCheckout/Full_Integrated_Program"
+javac SmartKioskCheckout.java
 printf '3\ntrue\n48000.75\n' | java SmartKioskCheckout
 echo ""
 echo "--- insufficient funds scenario ---"

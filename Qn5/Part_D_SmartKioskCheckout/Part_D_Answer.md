@@ -21,20 +21,49 @@ Each roman numeral is delivered as a **strictly separate, independently
 compilable and runnable file**, and the integrated program required by the
 question is supplied alongside them.
 
-| File | Covers | Main class |
-|------|--------|------------|
-| `Step_i_PackageMenu.java`          | (i)   menu + `switch`-case + `default` exit | `Step_i_PackageMenu` |
-| `Step_ii_StudentVerification.java` | (ii)  `boolean` + `double` capture          | `Step_ii_StudentVerification` |
-| `Step_iii_NestedIfDiscount.java`   | (iii) nested `if`, 12% discount             | `Step_iii_NestedIfDiscount` |
-| `Step_iv_WalletDeduction.java`     | (iv)  `if...else` debit / warning           | `Step_iv_WalletDeduction` |
-| `SmartKioskCheckout.java`          | (i)+(ii)+(iii)+(iv) combined                | `SmartKioskCheckout` |
+Each roman numeral lives in **its own folder**, holding its own single source
+file, its own verified output transcript and its own README. No unit shares a
+directory with any other, and none of them reference each other.
+
+```
+Part_D_SmartKioskCheckout/
+├── Part_D_Answer.md
+├── i_PackageMenu/
+│   ├── Step_i_PackageMenu.java
+│   ├── Output_i.txt
+│   └── README.md
+├── ii_StudentVerification/
+│   ├── Step_ii_StudentVerification.java
+│   ├── Output_ii.txt
+│   └── README.md
+├── iii_NestedIfDiscount/
+│   ├── Step_iii_NestedIfDiscount.java
+│   ├── Output_iii.txt
+│   └── README.md
+├── iv_WalletDeduction/
+│   ├── Step_iv_WalletDeduction.java
+│   ├── Output_iv.txt
+│   └── README.md
+└── Full_Integrated_Program/
+    ├── SmartKioskCheckout.java
+    ├── Output_SmartKioskCheckout.txt
+    └── README.md
+```
+
+| Roman numeral | Folder | Single source file | Main class |
+|---|---|---|---|
+| (i)   | `i_PackageMenu/` | `Step_i_PackageMenu.java` | `Step_i_PackageMenu` |
+| (ii)  | `ii_StudentVerification/` | `Step_ii_StudentVerification.java` | `Step_ii_StudentVerification` |
+| (iii) | `iii_NestedIfDiscount/` | `Step_iii_NestedIfDiscount.java` | `Step_iii_NestedIfDiscount` |
+| (iv)  | `iv_WalletDeduction/` | `Step_iv_WalletDeduction.java` | `Step_iv_WalletDeduction` |
+| —     | `Full_Integrated_Program/` | `SmartKioskCheckout.java` | `SmartKioskCheckout` |
 
 ```sh
-javac Step_i_PackageMenu.java   && java Step_i_PackageMenu
-javac Step_ii_StudentVerification.java && java Step_ii_StudentVerification
-javac Step_iii_NestedIfDiscount.java   && java Step_iii_NestedIfDiscount
-javac Step_iv_WalletDeduction.java     && java Step_iv_WalletDeduction
-javac SmartKioskCheckout.java          && java SmartKioskCheckout
+cd i_PackageMenu          && javac Step_i_PackageMenu.java          && java Step_i_PackageMenu
+cd ii_StudentVerification && javac Step_ii_StudentVerification.java && java Step_ii_StudentVerification
+cd iii_NestedIfDiscount   && javac Step_iii_NestedIfDiscount.java   && java Step_iii_NestedIfDiscount
+cd iv_WalletDeduction     && javac Step_iv_WalletDeduction.java     && java Step_iv_WalletDeduction
+cd Full_Integrated_Program && javac SmartKioskCheckout.java         && java SmartKioskCheckout
 ```
 
 ---

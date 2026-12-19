@@ -1,0 +1,27 @@
+// ============================================================================
+// Qn.3 (c) - THE BROKEN PROGRAM, REPRODUCED EXACTLY AS GIVEN
+// ----------------------------------------------------------------------------
+// !! THIS FILE DOES NOT COMPILE. !!
+// Stored with the .BROKEN extension so it does not break the folder build.
+// To reproduce the errors, copy it to a file literally named tellerapp.java
+// and run:  javac tellerapp.java
+//
+// THREE DISTINCT DEFECTS ARE PRESENT:
+//   1. File name does not match the public class name
+//   2. main() is not declared static
+//   3. A final variable is reassigned
+// ============================================================================
+
+// File saved as: tellerapp.java
+
+public class TellerApp {
+
+    public void main(String[] args) {
+
+        final double VAT_RATE = 0.18;
+
+        VAT_RATE = 0.20;
+
+        System.out.println("Configured VAT: " + VAT_RATE);
+    }
+}

@@ -1,0 +1,56 @@
+/* ============================================================================
+ * Qn.1 (c) - THE JUNIOR DEVELOPER'S FAULTY CODE
+ * ----------------------------------------------------------------------------
+ * !! THIS FILE DELIBERATELY DOES NOT COMPILE. !!
+ * The extension is .BROKEN so it does not break the build of the folder.
+ * To reproduce the compiler error, rename it to FaultyYouthParticipant.java
+ * and run:   javac FaultyYouthParticipant.java
+ *
+ * OOP PILLAR VIOLATED: ENCAPSULATION is present, but the developer has
+ * confused CLASS-LEVEL state (a property of the programme) with
+ * OBJECT-LEVEL state (a property of one youth). That is an ABSTRACTION
+ * error: the model no longer matches reality.
+ * ========================================================================== */
+
+public class FaultyYouthParticipant {
+
+    private String nationalId;
+    private String fullName;
+    private double grantBalance;
+
+    /* ########## ERROR 1 ##########
+       'totalRegisteredYouths' is a property of the NATIONAL PROGRAMME, not of
+       one youth. Declared WITHOUT 'static', every object gets its own private
+       copy on the heap, each initialised to 0. */
+    private int totalRegisteredYouths = 0;      // <-- should be: private static int
+
+    public FaultyYouthParticipant(String nationalId, String fullName, double grantBalance) {
+        this.nationalId   = nationalId;
+        this.fullName     = fullName;
+        this.grantBalance = grantBalance;
+
+        /* This now increments only THIS object's private copy, which was just
+           initialised to 0. So every object reports exactly 1, forever. */
+        totalRegisteredYouths++;
+    }
+
+    /* ########## ERROR 2 ##########
+       A non-static method requires an implicit 'this' - i.e. a receiver
+       OBJECT. Cohort statistics must be printable before anyone registers. */
+    public void printProgramSummary() {         // <-- should be: public static void
+        System.out.println("=== YouthSkilz Uganda Summary ===");
+        System.out.println("Total registered youths: " + totalRegisteredYouths);
+    }
+
+    public static void main(String[] args) {
+
+        /* COMPILE-TIME FAILURE:
+         *   error: non-static method printProgramSummary() cannot be
+         *          referenced from a static context
+         *
+         * main() is static. It runs while the class is merely LOADED, before
+         * any object exists. There is no 'this' for the compiler to bind.
+         * The program NEVER REACHES RUNTIME. */
+        printProgramSummary();
+    }
+}

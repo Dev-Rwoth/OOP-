@@ -1,0 +1,34 @@
+/* ============================================================================
+ * Qn.1 (c) - THE "OBVIOUS FIX" THAT ALSO FAILS
+ * ----------------------------------------------------------------------------
+ * !! THIS FILE DELIBERATELY DOES NOT COMPILE. !!
+ *
+ * The developer makes the METHOD static but leaves the VARIABLE as an
+ * instance variable. A mirror-image error appears.
+ * ========================================================================== */
+
+public class BrokenFixAttempt {
+
+    private String nationalId;
+
+    private int totalRegisteredYouths = 0;      // still an INSTANCE variable
+
+    public BrokenFixAttempt(String nationalId) {
+        this.nationalId = nationalId;
+        totalRegisteredYouths++;
+    }
+
+    public static void printProgramSummary() {
+        /* COMPILE-TIME FAILURE:
+         *   error: non-static variable totalRegisteredYouths cannot be
+         *          referenced from a static context
+         *
+         * A static method has no 'this', so it cannot reach into any
+         * particular object's heap memory to find the field. */
+        System.out.println("Total: " + totalRegisteredYouths);
+    }
+
+    public static void main(String[] args) {
+        printProgramSummary();
+    }
+}

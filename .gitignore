@@ -1,0 +1,16 @@
+# Java build output
+*.class
+.errcheck/
+.proof/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS
+Thumbs.db
+desktop.ini

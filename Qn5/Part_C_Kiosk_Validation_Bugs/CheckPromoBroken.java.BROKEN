@@ -1,0 +1,31 @@
+/* ============================================================================
+ *  Qn.5 (c) — UNIT 1 of 3 — CheckPromoBroken.java.BROKEN
+ * ----------------------------------------------------------------------------
+ *  The kiosk validation snippet EXACTLY as given in the question.
+ *  It is stored with a .BROKEN suffix so that `javac *.java` on this folder
+ *  still succeeds; RunAll.sh copies it to CheckPromoBroken.java inside a
+ *  throw-away directory purely to capture the REAL compiler error.
+ *
+ *  To reproduce the compiler output by hand:
+ *      cp CheckPromoBroken.java.BROKEN CheckPromoBroken.java
+ *      javac CheckPromoBroken.java        # <- fails on the `balance = 5000` bug
+ *      rm CheckPromoBroken.java
+ * ==========================================================================*/
+
+public class CheckPromoBroken {
+
+    public static void checkPromo(int score, String tier, double balance) {
+        if (score >= 50) {
+            System.out.println("Pass");
+        } else if (score >= 80) {
+            System.out.println("Distinction");
+        }
+        if (tier == "GOLD" && balance = 5000) {
+            System.out.println("VIP Discount Unlocked");
+        }
+    }
+
+    public static void main(String[] args) {
+        checkPromo(92, "GOLD", 7000.0);
+    }
+}

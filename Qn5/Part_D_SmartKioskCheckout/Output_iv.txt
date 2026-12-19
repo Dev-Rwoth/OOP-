@@ -1,0 +1,4 @@
+Payable amount (UGX): Wallet balance (UGX): 
+*** TRANSACTION SUCCESSFUL ***
+Amount debited     : UGX 22000.00
+Remaining balance  : UGX 26000.75

@@ -1,0 +1,5 @@
+Package price (UGX): Verified student? (true/false): [OK] Verified student + qualifying package -> 12% loyalty discount applied.
+
+Listed price : UGX 25000.00
+Discount     : UGX 3000.00
+Payable      : UGX 22000.00

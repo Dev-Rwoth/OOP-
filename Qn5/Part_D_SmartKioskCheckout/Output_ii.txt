@@ -1,0 +1,5 @@
+Are you a VERIFIED student? (true/false): Enter your wallet balance (UGX): 
+--------- CAPTURED CREDENTIALS ---------
+Verified student : true
+Wallet balance   : UGX 48000.75
+Precision guard  : discount computed on whole shillings, rounded once (see step iii).
